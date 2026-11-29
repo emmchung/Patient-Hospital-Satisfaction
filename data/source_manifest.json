@@ -1,29 +1,39 @@
 {
   "provider": "Centers for Medicare & Medicaid Services",
-  "source_url": "https://data.cms.gov/provider-data/topics/hospitals",
+  "source_url": "https://data.cms.gov/provider-data/topics/hospitals; https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
   "access_method": "CSV downloads supplied by the user",
-  "download_date": null,
+  "download_date": "2026-11-28 (four Provider Data Catalog files); 2026-11-29 (Timely and Effective Care, Provider of Services Q3 2026)",
   "release_date": null,
   "files": [
     {
-      "file": "Complications_and_Deaths-Hospital.csv",
-      "bytes": 22813123,
-      "sha256": "2f7112969e2de2a015af8574848973dc48595ca6f2fe032e5f0932c515d5f59a"
-    },
-    {
       "file": "HCAHPS-Hospital.csv",
-      "bytes": 105461119,
-      "sha256": "b70e598f29552df302e30ed649d178abd1b3d3c868ae97cf8e55453dd33898fc"
-    },
-    {
-      "file": "Medicare_Hospital_Spending_Per_Patient-Hospital.csv",
-      "bytes": 990892,
-      "sha256": "fcb050fecedd6af494750a7e6c46d992f2b03738f1f145e4f8bf6f7bbc4c93a9"
+      "bytes": 173184214,
+      "sha256": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069"
     },
     {
       "file": "Hospital_General_Information.csv",
-      "bytes": 1450767,
-      "sha256": "f874f09fef895a1ccf5bb7392dcbb2be05c9860339261b093fe00f0c1b013480"
+      "bytes": 1461350,
+      "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+    },
+    {
+      "file": "POS_Hospital_and_Other_Q3_2026.csv",
+      "bytes": 10757357,
+      "sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c"
+    },
+    {
+      "file": "Complications_and_Deaths-Hospital.csv",
+      "bytes": 22663173,
+      "sha256": "3cacd2a3b81226b70c72274259a907526588ba558eec5e14fb411553babc735a"
+    },
+    {
+      "file": "Timely_and_Effective_Care-Hospital.csv",
+      "bytes": 39116886,
+      "sha256": "473241c09b40010baa4b734d0b8bed540d2c275491368da5d08be4f19a019b92"
+    },
+    {
+      "file": "Medicare_Hospital_Spending_Per_Patient-Hospital.csv",
+      "bytes": 990388,
+      "sha256": "f4eb06c2b80f55a31d6e6f45525dc0e866e6ee571ab013bdcab720beda19a45e"
     }
   ]
 }

@@ -3,78 +3,78 @@
 ## Project information
 
 - **Project title:** Predicting Patient Satisfaction at U.S. Hospitals
-- **Team members:** Emma Chung, Kevin Sun, Anastacia Oliynyk.
+- **Team members:** Emma Chung, Kevin Sun, Anastacia Oliynyk
 - **Repository URL:** https://github.com/emmchung/Patient-Hospital-Satisfaction
-- **Research question:** How well do hospital characteristics, quality performance, clinical outcomes, and Medicare spending—individually and in combination—predict overall patient satisfaction at U.S. hospitals?
-- **Current status:** Initial exploration and missing-value preparation complete. Prediction models, cross-validation, and the final report are not complete.
+- **Research question:** How well do hospital characteristics, size, clinical outcomes, care processes, emergency-department operations, and Medicare spending (individually and in combination) predict overall patient satisfaction at U.S. hospitals?
+- **Current status:** Data preparation and exploratory analysis are complete for the redesigned 12-predictor set. Models, cross-validation, test-set evaluation, and the final report are pending.
 
 ## Repository structure
 
 ```text
 .
 ├── README.md
-├── notebook.ipynb
-├── final_report.docx
+├── notebook.ipynb          # main analysis
+├── final_report.docx       # course report template (not yet filled in)
 ├── requirements.txt
 ├── .gitignore
-└── data/
-    ├── README.md
-    ├── source_manifest.json
-    └── [four local CSV files, excluded from Git]
+├── data/
+│   ├── README.md           # which CMS files to download and how they are used
+│   ├── source_manifest.json
+│   └── [six local CSV files, excluded from Git]
+└── results/
+    ├── README.md           # what each summary table contains
+    └── *.csv               # aggregate exploration tables
 ```
 
-- [`notebook.ipynb`](notebook.ipynb) is the primary notebook, renamed from `hospital_analysis.ipynb`. It follows the template's Setup, Load data, Prepare data, Explore data, Build models, Evaluate models, Final results, and AI usage disclosure sections. The modeling sections explicitly record that those stages have not started.
-- [`final_report.docx`](final_report.docx) is the **original, unfilled course report template**, retained with its required filename and formatting. It is not a completed report and its example figure is not a project result.
-- [`data/README.md`](data/README.md) documents the provider, access method, exact input files, reporting-date limitations, and reconstruction steps. [`data/source_manifest.json`](data/source_manifest.json) records source hashes.
+The layout follows the [DS 3001 project template](https://github.com/sds3001/project_template).
 
-The layout follows the [DS 3001 project template](https://github.com/sds3001/project_template). Local adaptation does not change the existing repository's fork relationship or publish any changes.
+## Target and predictors
 
-## Analysis so far
+**Target:** the HCAHPS *overall hospital rating, linear mean score* (`H_HSP_RATING_LINEAR_SCORE`), a 0–100, patient-mix-adjusted score per hospital.
 
-The target is `HCAHPS Linear Mean Value` for measure `H_HSP_RATING_LINEAR_SCORE`. Selected predictors are Hospital Type, Hospital Ownership, Emergency Services, Mortality/Safety/Readmission better proportions, `Hybrid_HWM`, and `MSPB-1`. Other individual outcome measures and the overall CMS star rating are excluded from predictor analysis.
+**Predictors:** 12 predictors in 6 groups:
 
-There are 5,419 reference hospitals, including 3,183 with numeric targets. Among reported target scores, the mean is 87.88 and the range is 69–98. Of these 3,183 hospitals, 571 have incomplete predictors. Missing targets are excluded from a separate supervised sample; missing numeric predictors are handled using training-only medians and indicators, and categorical gaps receive a `Missing` category. Prepared training and held-out sets contain 2,546 and 637 hospitals, respectively. The raw descriptive table remains unchanged.
+| Group | Predictors | Source file |
+|---|---|---|
+| Hospital profile | Hospital type, ownership (4 groups), state | General Information |
+| Size & teaching | Beds (log10), urban/rural, medical-school affiliation | Provider of Services |
+| Clinical outcomes | Hospital-wide mortality (`Hybrid_HWM`), patient-safety composite (`PSI_90`) | Complications and Deaths |
+| Care processes | Sepsis care compliance (`SEP_1`), concurrent opioid prescribing | Timely and Effective Care |
+| ED operations | Median ED time (`OP_18b`) | Timely and Effective Care |
+| Spending | Medicare spending per patient (`MSPB-1`) | Medicare Spending |
 
-Scoring periods differ across sources. Associations shown in the notebook are descriptive, use observed values, and do not establish predictive accuracy or causation. For future cross-validation, use raw training data and the unfitted preprocessor inside a model pipeline, rather than cross-validating the already imputed tables.
+Other HCAHPS survey questions and the CMS overall star rating are deliberately excluded, because they are partly built from the same survey as the target. The notebook section *"How the 12 predictors were chosen"* explains the redesign from the original 8 predictors. In 5-fold cross-validation on the training set, the 12 predictors explained about 40% of the variation in satisfaction (R² ≈ 0.40), versus 0.28 for the original 8.
 
-## Main EDA: predictor groups and combinations
+## Sample
 
-The main analysis retains the original predictors in four groups:
+Of 5,435 hospitals in General Information, 3,181 have a numeric satisfaction score. Children's, psychiatric, cancer and long-term hospitals have none, and only 25% of Critical Access Hospitals have one. These 3,181 are split 80/20 (seed 42) into **2,544 training** and **637 test** hospitals. All exploration uses the training set only; the test set is reserved for a single final evaluation. Missing predictor values (766 scored hospitals have at least one) will be filled inside each model's cross-validation folds: numeric predictors get the training median plus a "was missing" flag, and categorical predictors get a `"Missing"` category.
 
-| Group | Variables |
-| --- | --- |
-| Hospital characteristics | Type, ownership, emergency services |
-| Quality performance | Mortality, Safety, and Readmission better proportions |
-| Clinical outcomes | Hybrid_HWM |
-| Medicare spending | MSPB-1 |
+## Exploration findings (training set)
 
-The EDA reports coverage for all 15 nonempty group combinations, a correlation heatmap with pair counts for selected numeric predictors and the target, and observed satisfaction summaries for ownership × spending, emergency services × readmission performance, and hybrid mortality × spending. Sample-median splits are descriptive display choices, not clinical thresholds. Combination means are suppressed for fewer than 10 hospitals. Full tables are saved in `results/`.
+- **Scores are tightly bunched:** mean 87.8, SD 3.6, range 71–97. Models must be judged against a predict-the-average baseline.
+- **Size is the strongest numeric signal:** bigger hospitals score lower (log beds r = −0.39). Critical Access Hospitals average 91.2 vs. 87.2 for regular acute-care hospitals; rural hospitals average 88.9 vs. 87.5 for urban.
+- **State matters:** state averages range from 85.7 (NY) to 90.3 (WI).
+- **Clinical outcomes barely relate to satisfaction** (mortality r = −0.08, PSI 90 r = −0.09). Spending (r = −0.30), ED time (r = −0.23), sepsis care (r = +0.21) and opioid prescribing (r = +0.20) show weak links.
+- **Size overlaps with other predictors** (e.g., beds vs. ED time r = 0.53), so the models must test whether each group adds information *beyond* size.
+- **Missing data is informative:** hospitals that don't report a measure are mostly small, and they score about 3–4 points higher.
 
-These summaries describe associations, not improvements in predictive performance or causal contributions. The next modeling stage will compare groups separately and in prespecified combinations using the same hospitals and folds. Models and cross-validation remain pending. Other HCAHPS experience measures are not part of the main predictor set; the earlier expanded search is retained only as an appendix.
-
-## Supplemental appendix: prior expanded correlation screen
-
-The notebook also screens 116 numeric/binary candidates across the four files; 109 meet the ranking rule of at least 100 paired hospitals and nonconstant values. It reports Pearson and Spearman correlations and sample sizes, using observed values rather than imputations. This additional search does not change the original selected predictors or fit models.
-
-The strongest other HCAHPS linear-score associations are recommending the hospital (Pearson r = 0.948) and nurse communication (r = 0.869), each based on 3,183 hospitals. These share the same survey and should not be presented as independent clinical predictors. Target-rating response percentages, target star ratings, the HCAHPS summary star rating, and the CMS overall hospital rating are separately flagged for overlap.
-
-Outside HCAHPS and overlapping ratings, the largest absolute Pearson correlation is the count of mortality measures rated No Different (r = -0.355, n = 3,131). This is a reporting/performance count, not a mortality rate. Clinical and spending scores show no strong individual linear associations under this screen. Different available hospital subsets and the large number of comparisons limit direct comparisons and generalization.
-
-The complete ranking, including unranked candidates and reasons, is in [`results/expanded_correlations.csv`](results/expanded_correlations.csv). See [`results/README.md`](results/README.md) for interpretation. The source CSVs remain unchanged.
+All of these are associations, not causes. Full tables are in [`results/`](results/README.md).
 
 ## Getting started
 
-Use Python 3.9 or later. Obtain the four CSVs as documented in `data/README.md`, then run:
+Use Python 3.9 or later. Download the six CSVs as described in [`data/README.md`](data/README.md), then:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m jupyterlab notebook.ipynb
 ```
 
-Select the environment's Python kernel and run all cells from beginning to end. Saved outputs are included. The notebook contains an AI-use disclosure with selected actual prompts and verification details.
+Select the environment's kernel and run all cells top to bottom. The notebook includes an AI-use disclosure at the end.
 
 ## Before submission
 
-Team names still need to be supplied. Modeling, evaluation, and the report remain pending. Complete the course's Word template without changing its layout or filename, and link it to this repository, notebook, and data instructions. Restart the notebook kernel and run all cells before submission. Check the course's fork requirement: this existing repository has only been adapted locally; no fork, remote rewrite, commit, or push was performed.
+- Build and evaluate the models (sections 5–7 of the notebook).
+- Fill in `final_report.docx` without changing its layout or filename, linking to this repository, the notebook, and the data instructions.
+- Restart the kernel and run all cells before submitting.

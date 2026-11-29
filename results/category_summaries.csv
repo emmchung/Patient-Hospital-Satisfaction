@@ -1,0 +1,17 @@
+category,hospitals,mean,median,predictor
+Acute Care - Department of Defense,24,91.79,91.5,Hospital type
+Acute Care - Veterans Administration,90,90.43,91.0,Hospital type
+Acute Care Hospitals,2151,87.23,88.0,Hospital type
+Critical Access Hospitals,279,91.25,91.0,Hospital type
+For-profit,446,86.16,86.0,Ownership
+Government,333,88.12,88.0,Ownership
+Non-profit,1651,88.01,88.0,Ownership
+VA / Military,114,90.72,91.0,Ownership
+Missing,7,91.0,91.0,Urban/rural
+Rural,641,88.88,89.0,Urban/rural
+Urban,1896,87.45,88.0,Urban/rural
+Graduate,104,86.1,87.0,Teaching (med school)
+Limited,443,87.23,88.0,Teaching (med school)
+Major,347,86.65,87.0,Teaching (med school)
+Missing,114,90.72,91.0,Teaching (med school)
+None,1536,88.16,88.0,Teaching (med school)
