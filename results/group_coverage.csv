@@ -1,0 +1,8 @@
+group,predictors,hospitals with all,% of training set
+Hospital profile,"Hospital type, Ownership, State",2544,100.0
+Size & teaching,"Beds (log10), Urban/rural, Teaching (med school)",2430,95.51886792452831
+Clinical outcomes,"Hospital-wide mortality (%), Patient safety index (PSI 90)",2111,82.97955974842768
+Care processes,"Sepsis care compliance (%), Concurrent opioid prescribing (%)",2168,85.22012578616352
+ED operations,ED time (minutes),2340,91.98113207547169
+Spending,Medicare spending ratio,2093,82.27201257861635
+All 12 predictors,(all),1925,75.66823899371069
