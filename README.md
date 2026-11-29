@@ -6,7 +6,7 @@
 - **Team members:** Emma Chung, Kevin Sun, Anastacia Oliynyk
 - **Repository URL:** https://github.com/emmchung/Patient-Hospital-Satisfaction
 - **Research question:** How well do hospital characteristics, size, clinical outcomes, care processes, emergency-department operations, and Medicare spending (individually and in combination) predict overall patient satisfaction at U.S. hospitals?
-- **Current status:** Data preparation and exploratory analysis are complete for the redesigned 12-predictor set. Models, cross-validation, test-set evaluation, and the final report are pending.
+- **Current status:** Data preparation, exploration, modeling, and test-set evaluation are complete in the notebook. The written report (`final_report.docx`) is pending.
 
 ## Repository structure
 
@@ -60,6 +60,20 @@ Of 5,435 hospitals in General Information, 3,181 have a numeric satisfaction sco
 
 All of these are associations, not causes. Full tables are in [`results/`](results/README.md).
 
+## Model results
+
+Three models were compared with 5-fold cross-validation on the training set: a predict-the-average baseline, ridge regression, and boosted trees (tuned by grid search). Boosted trees did best and were evaluated **once** on the 637 held-out test hospitals:
+
+| Model | Test MAE (points) | Test R² |
+|---|---:|---:|
+| Baseline (predict the average) | 2.78 | 0.00 |
+| Ridge regression | 2.13 | 0.43 |
+| **Boosted trees** (chosen by CV) | **2.09** | **0.42** |
+
+**Answer to the research question:** the 12 predictors explain about **42%** of the variation in satisfaction on unseen hospitals. Most of the signal comes from **hospital profile** (type, ownership, state) and **size**: bed count is by far the most important predictor. Clinical-outcome and care-process measures look predictive alone (CV R² 0.17 and 0.13), but almost all of that comes from *which hospitals don't report them* (mostly small hospitals). Among hospitals that do report them, their values explain only 0.01–0.02. Spending's values carry a modest signal (0.06), and ED time adds almost nothing beyond size. **Patient experience appears largely separate from clinical quality.**
+
+A sensitivity check shows that adding the survey response rate would raise CV R² from 0.43 to 0.51. It is excluded from the main model because it is plausibly a result of satisfaction rather than a hospital characteristic.
+
 ## Getting started
 
 Use Python 3.9 or later. Download the six CSVs as described in [`data/README.md`](data/README.md), then:
@@ -75,6 +89,5 @@ Select the environment's kernel and run all cells top to bottom. The notebook in
 
 ## Before submission
 
-- Build and evaluate the models (sections 5–7 of the notebook).
 - Fill in `final_report.docx` without changing its layout or filename, linking to this repository, the notebook, and the data instructions.
 - Restart the kernel and run all cells before submitting.

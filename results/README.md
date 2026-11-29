@@ -1,6 +1,8 @@
 # Results
 
-Summary tables written by `notebook.ipynb` (section 4, "Explore data"). All are computed on the **training set only** (2,544 hospitals) and contain aggregate values, not hospital-level data. They are descriptive: they show associations, not predictive performance or causes.
+Summary tables written by `notebook.ipynb`. All contain aggregate values, not hospital-level data.
+
+## Exploration (section 4; training set only, descriptive)
 
 | File | Contents |
 |---|---|
@@ -11,4 +13,13 @@ Summary tables written by `notebook.ipynb` (section 4, "Explore data"). All are 
 | `missingness_summary.csv` | % missing per predictor and mean satisfaction for hospitals that do vs. don't report it |
 | `group_coverage.csv` | How many training hospitals have every predictor in each of the 6 predictor groups |
 
-Model results (cross-validation and the final test-set evaluation) will be added once the modeling sections are complete.
+## Models (sections 5–6)
+
+| File | Contents |
+|---|---|
+| `model_comparison_cv.csv` | 5-fold CV MAE, RMSE, R² (mean and SD across folds) for baseline, ridge regression, boosted trees (training set) |
+| `group_comparison_cv.csv` | Per predictor group, CV R² for: alone, gain on top of size, lost when removed from all 12, values only (hospitals reporting the group), missing flags only |
+| `test_results.csv` | MAE, RMSE, R² on the 637 held-out test hospitals for each model; `chosen by CV` marks the model selected before testing |
+| `permutation_importance_groups.csv` | Drop in test-set R² when each predictor group is shuffled (30 repeats; mean and SD) |
+| `permutation_importance_predictors.csv` | Same, for each individual predictor |
+| `sensitivity_response_rate.csv` | CV MAE and R² with and without the survey response rate added (training set) |
